@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>회빙환</title>
+  <style>
+   
+    body, h1, h2, p {
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      color: #222;
+    }
+    body {
+      background: #f9f9f9;
+      line-height: 1.7;
+      overflow-x: hidden;
+      font-size: 1.1rem; 
+    }
+
+    header {
+      background-image: url("https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyMjA1MDlfMjE0%2FMDAxNjUyMDkyNDUyNzAy.M7zhXsT2J1hnLXyMIHgD9A4y_COxy_b32ZoLHeDpzzcg._LGIMJ-AL611HuKh4HekgsjC1F9_hHr63gijrsg4Jl8g.PNG.studioshy%2F%25BA%25B8%25C1%25A4z0005.png&type=sc960_832");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      height: 550px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+    }
+    header h1 {
+      font-size: 3.5rem;
+      max-width: 90%;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+    }
+
+    section {
+      position: relative;
+      width: 100%;
+      text-align: center;
+      padding: 120px 20px;
+      color: #111;
+    }
+
+    section h1, section h2 {
+      margin-bottom: 20px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    section h1 { font-size: 2.6rem; }
+    section h2 { font-size: 2.2rem; }
+    section p {
+      font-size: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto 40px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.1);
+    }
+
+
+    .divider {
+      height: 2px;
+      width: 120px;
+      margin: 40px auto;
+      background: linear-gradient(90deg, #4f9fff, #00ccff);
+      border-radius: 1px;
+    }
+
+    .highlight {
+      color: #007aff;
+      font-weight: 700;
+    }
+
+    img {
+      width: 70%;
+      max-width: 800px;
+      border-radius: 16px;
+      transition: transform 0.3s ease;
+      margin: 20px auto;
+      display: block;
+    }
+    img:hover { transform: scale(1.03); }
+
+    .parallax-section {
+      background-image: url('https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAyMjA0MThfMTI0%2FMDAxNjUwMjY1ODYwOTQ5.Ypqk9sJ7FRBEaYxV3csUvMfv9xwyBJdb1qBFpD66prIg.8s693gvaGwNqd-HmJlMbXfQIJ2kG8uqWXKMcTdnEGUQg.JPEG.studioshy%2F%25C6%25C7%25C5%25B8%25C1%25F6%25B4%25EB%25C0%25FA%25C5%25C38.jpg&type=sc960_832');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 120px 20px;
+      color: #fff;
+    }
+
+   
+    .mental-section {
+      background: #222;
+      padding: 120px 20px;
+      color: #fff;
+    }
+
+    .money-section
+   { background:linear-gradient(to top, #EEE8AA, #f9f9f9);  width: 100%;
+  height: 800px; padding: 120px 20px; color:#fff }
+
+    .last-section {
+      background-image: url('https://search.pstatic.net/common/?src=http%3A%2F%2Fblogfiles.naver.net%2FMjAxOTEyMDZfNjIg%2FMDAxNTc1NjM5MjQ3MzA2.ZDzIlEzuM9-oT6Gf4dBupS7RkJuyoRzkDsV-uX43wrUg.5hUDmmCmLc0r0BOoPwPvu3q3vlOZmNSg_E81K2FKgy8g.GIF.studygir%2Fdozhlppr_%252873%2529.gif&type=sc960_832_gif');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 300px 20px;
+      color: #fff;
+      position: relative;
+    }
+    .last-section::before {
+      content: '';
+      position: absolute;
+      top:0; left:0; right:0; bottom:0;
+      background: rgba(0,0,0,0.4);
+      z-index:0;
+    }
+    .last-section * { position: relative; z-index: 1; }
+
+    .white { color: #fff; }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 1.1rem;
+      color: #888;
+      background: #f9f9f9;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+.image-row {
+  display: flex;
+  justify-content: center;
+  gap: 15px; 
+  flex-wrap: wrap; 
+}
+
+.image-row img {
+  width: 50%;
+  max-width: 500px;
+  margin: 0;
+  border-radius: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.image-row img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+    @media (max-width: 768px){
+      header h1 { font-size: 2.5rem; }
+      section h1 { font-size: 2rem; }
+      section h2 { font-size: 1.8rem; }
+      section p { font-size: 1.2rem; }
+      img { width: 90%; }
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>나의 인생, 치트키는 언제쯤? '회귀 중독'에 빠진 MZ세대의 속마음</h1>
+</header>
+
+<section>
+  <h2>최근 인기를 끌고 있는 키워드 <span class="highlight">'회빙환'</span>에 대해 들어봤어?</h2>
+  <div class="divider"></div>
+  <div class="image-row">
+    <img src="하나.png" class="fade-in">
+    <img src="둘.png" class="fade-in">
+    <img src="셋.png" class="fade-in">
+  </div>
+</section>
+
+<section>
+  <h2>회빙환은 바로 <span class="highlight">'회귀, 빙의, 환생'</span>의 약자야!</h2>
+  <div class="divider"></div>
+  <p>이 키워드는 곧 독자들의 불안 심리가 만드는 '압도적인 수요'이자, 실패 없는 '구원 서사'야.</p>
+  <img src="표지삼.png" class="fade-in">
+</section>
+
+<section>
+  <h1>그렇다면, 왜 '다시 시작'을 꿈꾸는걸까?</h1>
+  <div class="divider"></div>
+  <img src="표지수정.png" class="fade-in">
+  <h2>그건 바로 <span class="highlight">'인생 리셋'</span>이라는 심리적 방어 기제 때문이야.</h2>
+</section>
+
+<section class="money-section">
+  <h2>후회 경제학: '손실 회피'와 기회비용 회수</h2>
+  <div class="divider"></div>
+  <p>‘회빙환’은 사람들이 놓친 경제적 기회를 회수하며, 정의로운 보상의 대리 만족을 준다는 가설이야.</p>
+  <img src="지표.png" class="fade-in">
+</section>
+
+<section class="parallax-section">
+  <h2>'미래 스포일러'의 통제 심리</h2>
+  <div class="divider"></div>
+  <p>주인공의 정보 독점은 독자에게 불확실성 제로의 세상을 선물해! 불안을 제거하는 안정감을 주는 거야.</p>
+  <img src="수정본.png" class="fade-in">
+</section>
+
+
+<section class="mental-section">
+  <h2 class="white">멘탈 복구: 트라우마의 '능동적 치유'</h2>
+  <div class="divider"></div>
+  <p class="white">트라우마를 복수나 성공으로 치환하며 카타르시스를 얻는 심리야. 주인공의 성공은 심리적 해방감을 준다.</p>
+  <img src="표지칠.png" class="fade-in">
+</section>
+
+<section>
+  <h2>하지만, 성공의 대가로 스토리의 다양성이 저해되었어.</h2>
+  <div class="divider"></div>
+  <p>주인공의 압도적 우위는 경쟁 구도를 단순화시켜 이야기가 식상해지기 마련이지.</p>
+  <img src="표지팔.png" class="fade-in">
+</section>
+
+<section>
+  <h2>'회빙환' 대량 생산 시스템의 작동</h2>
+  <div class="divider"></div>
+  <p>독자들의 ‘압도적 성공 니즈’와 플랫폼의 안정성이 결합되어, 창작 시장이 회빙환 공식 위주로 재편된 거야.</p>
+  <img src="검색자료.png" class="fade-in">
+</section>
+
+<section>
+  <h2>플랫폼의 '회귀 중독' 마케팅</h2>
+  <div class="divider"></div>
+  <p>독자들이 쿠키 결제를 멈출 수 없는 이유! 플랫폼은 ‘미래가 곧 밝혀진다’는 초조함을 자극해 충동 결제를 유도하지.</p>
+  <img src="표지십.png" class="fade-in">
+</section>
+
+<section class="last-section">
+  <h2 class="white">우리한테 치트키는 없지만, 넥스트 레벨은 만들 수 있어!</h2>
+  <div class="divider"></div>
+  <p class="white">웹툰 보며 쌓인 ‘후회 목록’, 이제 현실에서 바꿔야 할 ‘더 나은 선택’은 뭘까?</p>
+</section>
+
+<footer>
+  <p>디미디카드뉴스 © 2025 김혜인</p>
+</footer>
+
+<script>
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  fadeEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
